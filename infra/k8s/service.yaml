@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gallant-bose-1868083b62-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: gallant-bose-1868083b62
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

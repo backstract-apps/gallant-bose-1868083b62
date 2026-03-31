@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: gallant-bose-1868083b62-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-3ece26-coll-bc63e0842d15416a9f71d9403538a62a/ # e.g. /infallible-naveen-... gallant-bose-1868083b62/
+  scaleTargetRef:
+    name: gallant-bose-1868083b62-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: gallant-bose-1868083b62-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
